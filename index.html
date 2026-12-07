@@ -454,12 +454,12 @@ function drawBoardModal(){
   const title = unit().exercises.find(x=>x.id===boardState.exerciseId).title;
   root.innerHTML=`<div class="modalWrap"><div class="modal"><aside class="sidebar">
     <div class="sideGroup"><h4>Ansicht</h4><div class="seg two"><button class="${s.view==='full'?'on':''}" onclick="setBoardView('full')">Ganzes Feld</button><button class="${s.view==='half'?'on':''}" onclick="setBoardView('half')">Halbes Feld</button></div></div>
-    <div class="sideGroup"><h4>Werkzeuge</h4><div class="toolsGrid"><button class="tool ${s.tool==='select'?'on':''}" onclick="setBoardTool('select')">Auswahl</button><button class="tool ${s.tool==='pen'?'on':''}" onclick="setBoardTool('pen')">Freihand</button><button class="tool ${s.tool==='arrow'?'on':''}" onclick="setBoardTool('arrow')">Pfeil</button><button class="tool ${s.tool==='line'?'on':''}" onclick="setBoardTool('line')">Linie</button><button class="tool ${s.tool==='dashedArrow'?'on':''}" onclick="setBoardTool('dashedArrow')">Gestr. Pfeil</button><button class="tool ${s.tool==='curveArrow'?'on':''}" onclick="setBoardTool('curveArrow')">Bogenpfeil</button><button class="tool ${s.tool==='curveDashedArrow'?'on':''}" onclick="setBoardTool('curveDashedArrow')">Gestr. Bogen</button><button class="tool ${s.tool==='curveLine'?'on':''}" onclick="setBoardTool('curveLine')">Bogenlinie</button><button class="tool ${s.tool==='circle'?'on':''}" onclick="setBoardTool('circle')">Kreis</button><button class="tool ${s.tool==='text'?'on':''}" onclick="setBoardTool('text')">Text</button></div><div class="hint">Mit „Auswahl“ können Spieler, Material und Textfelder verschoben werden.</div></div>
+    <div class="sideGroup"><h4>Werkzeuge</h4><div class="toolsGrid"><button class="tool ${s.tool==='select'?'on':''}" onclick="setBoardTool('select')">Auswahl</button><button class="tool ${s.tool==='pen'?'on':''}" onclick="setBoardTool('pen')">Freihand</button><button class="tool ${s.tool==='arrow'?'on':''}" onclick="setBoardTool('arrow')">Pfeil</button><button class="tool ${s.tool==='line'?'on':''}" onclick="setBoardTool('line')">Linie</button><button class="tool ${s.tool==='dashedArrow'?'on':''}" onclick="setBoardTool('dashedArrow')">Gestr. Pfeil</button><button class="tool ${s.tool==='circle'?'on':''}" onclick="setBoardTool('circle')">Kreis</button><button class="tool ${s.tool==='text'?'on':''}" onclick="setBoardTool('text')">Text</button></div><div class="hint">Pfeil oder Linie zeichnen. Danach „Auswahl“ anklicken, die Zeichnung markieren und an den drei Punkten Form und Länge verändern.</div></div>
     <div class="sideGroup"><h4 style="background:#ed3f49;color:white;padding:9px;border-radius:8px">Team A – ROT</h4><div style="display:grid;grid-template-columns:repeat(5,1fr);gap:6px">${Array.from({length:14},(_,i)=>`<button class="tokenBtn team-a" onclick="addBoardPlayer('A',${i+1})">${i+1}</button>`).join('')}<button class="tokenBtn team-a" onclick="addBoardGoalie('A')">TW</button></div></div>
     <div class="sideGroup"><h4 style="background:#3f7ff0;color:white;padding:9px;border-radius:8px">Team B – BLAU</h4><div style="display:grid;grid-template-columns:repeat(5,1fr);gap:6px">${Array.from({length:14},(_,i)=>`<button class="tokenBtn team-b" onclick="addBoardPlayer('B',${i+1})">${i+1}</button>`).join('')}<button class="tokenBtn team-b" onclick="addBoardGoalie('B')">TW</button></div></div>
     <div class="sideGroup"><h4>Equipment</h4><div style="display:grid;grid-template-columns:repeat(2,1fr);gap:6px">${EQUIPMENT.map(k=>`<button class="tokenBtn" onclick="addBoardEquipment('${k}')">${({BALL:'Ball',HUTCHEN:'Hütchen',PYLON:'Pylon',REIFEN:'Reifen',LEITER:'Leiter',HURDE:'Hürde',STANGE:'Stange',KASTEN:'Kasten',BALLWAGEN:'Ballwagen',AIRBODY:'Air-Body'})[k]}</button>`).join('')}</div></div>
     <div class="sideGroup" id="equipmentSizeGroup"><h4>Materialgröße</h4><div class="hint" style="margin-bottom:9px">Material auf dem Feld mit „Auswahl“ anklicken, dann Größe anpassen.</div><input id="equipmentSizeSlider" type="range" min="30" max="250" step="5" value="100" oninput="setSelectedEquipmentScale(this.value)" disabled aria-label="Größe des ausgewählten Materials" style="width:100%;accent-color:var(--red)"><div style="display:flex;justify-content:space-between;align-items:center;margin-top:6px"><small id="equipmentSizeValue">Material auswählen</small><button type="button" id="equipmentSizeReset" onclick="setSelectedEquipmentScale(100)" disabled style="padding:7px 10px;font-size:12px">100 %</button></div></div>
-    <div class="sideGroup"><h4>Bogenform</h4><div class="hint" style="margin-bottom:9px">Bogen mit „Auswahl“ markieren. Krümmung nach links oder rechts anpassen; 0 ergibt eine gerade Linie.</div><input id="curveBendSlider" type="range" min="-220" max="220" step="5" value="65" oninput="setSelectedCurveBend(this.value)" disabled aria-label="Krümmung der ausgewählten Bogenlinie" style="width:100%;accent-color:var(--red)"><div style="display:flex;justify-content:space-between;align-items:center;margin-top:6px"><small id="curveBendValue">Bogen auswählen</small><button type="button" id="curveBendReset" onclick="setSelectedCurveBend(0)" disabled style="padding:7px 10px;font-size:12px">Gerade</button></div></div>
+    <div class="sideGroup"><h4>Pfeil / Linie bearbeiten</h4><div class="hint" style="margin-bottom:9px">Eine Linie oder einen Pfeil mit „Auswahl“ markieren. Die runden Punkte auf dem Feld verändern Start, Ende und Bogen.</div><label style="margin:7px 0 4px;display:block">Form</label><select id="pathShapeSelect" aria-label="Form des ausgewählten Pfeils oder der Linie" onchange="setSelectedPathShape(this.value)" disabled style="width:100%;padding:9px"><option value="arrow">Pfeil</option><option value="line">Linie</option><option value="dashedArrow">Gestrichelter Pfeil</option></select><label style="margin:9px 0 3px;display:block">Bogen / Radius</label><input id="curveBendSlider" type="range" min="-300" max="300" step="5" value="0" oninput="setSelectedCurveBend(this.value)" disabled aria-label="Krümmung der ausgewählten Linie" style="width:100%;accent-color:var(--red)"><div style="display:flex;justify-content:space-between;align-items:center;margin-top:4px"><small id="curveBendValue">Pfeil oder Linie auswählen</small><button type="button" id="curveBendReset" onclick="setSelectedCurveBend(0)" disabled style="padding:6px 9px;font-size:12px">Gerade</button></div><label style="margin:10px 0 3px;display:block">Länge</label><input id="pathLengthSlider" type="range" min="20" max="1000" step="5" value="150" oninput="setSelectedPathLength(this.value)" disabled aria-label="Länge des ausgewählten Pfeils" style="width:100%;accent-color:var(--red)"><small id="pathLengthValue">Pfeil oder Linie auswählen</small></div>
     <div class="sideGroup"><h4>Farbe</h4><div class="colorGrid">${COLORS.map(c=>`<button class="colorbtn ${s.color===c?'on':''}" onclick="setBoardColor('${c}')"><span style="background:${c}"></span></button>`).join('')}</div></div>
     <div class="sideGroup"><h4>Linienstärke</h4><div class="sizeGrid"><button class="sizeBtn ${s.size===2?'on':''}" onclick="setBoardSize(2)">Klein</button><button class="sizeBtn ${s.size===3?'on':''}" onclick="setBoardSize(3)">Mittel</button><button class="sizeBtn ${s.size===5?'on':''}" onclick="setBoardSize(5)">Groß</button></div></div>
     <div class="sideGroup"><h4>Aktionen</h4><div class="boardActions"><button onclick="boardUndo()">Rückgängig</button><button onclick="boardClear()">Spielfeld leeren</button><button onclick="removeSelectedObject()">Ausgewähltes entfernen</button><button onclick="duplicateSelectedObject()">Duplizieren</button></div><div class="hint">Farben gelten für Linien, Kreise, Text und auch neue Werkzeuge. Mit Strg/Shift-Klick oder Auswahlrahmen kannst du mehrere Elemente gleichzeitig markieren.</div></div>
@@ -469,7 +469,7 @@ function drawBoardModal(){
 }
 window.closeBoardModal=()=>{$('modalRoot').innerHTML=''; boardState=null;};
 window.setBoardView=v=>{boardState.state.view=normalizeBoardView(v); drawBoardModal();};
-window.setBoardTool=t=>{boardState.state.tool=t; boardState.selected=[]; boardState.dragging=false; boardState.marquee=null; drawBoardModal();};
+window.setBoardTool=t=>{boardState.state.tool=t; boardState.selected=[]; boardState.editHandle=null; boardState.dragging=false; boardState.marquee=null; drawBoardModal();};
 window.setBoardColor=c=>{boardState.state.color=c; drawBoardModal();};
 window.setBoardSize=n=>{boardState.state.size=n; drawBoardModal();};
 window.addBoardPlayer=(team,num)=>{boardState.state.objects.push(makePlayer(team,num)); renderBoard();};
@@ -495,24 +495,52 @@ function updateEquipmentSizeControls(){
   label.textContent=selected.length>1?selected.length+' Materialien · '+slider.value+' %':(selected[0].kind==='AIRBODY'?'Air-Body':selected[0].label||'Material')+' · '+slider.value+' %';
 }
 const CURVE_TYPES=['curveArrow','curveDashedArrow','curveLine'];
+const PATH_TYPES=['arrow','line','dashedArrow',...CURVE_TYPES];
 function isCurve(o){return CURVE_TYPES.includes(o?.type);}
+function isPath(o){return PATH_TYPES.includes(o?.type);}
+function pathForm(o){return o.type==='curveArrow'?'arrow':o.type==='curveLine'?'line':o.type==='curveDashedArrow'?'dashedArrow':o.type;}
+function pathLength(o){return Math.hypot(o.x2-o.x1,o.y2-o.y1);}
 function curveControl(o){const dx=o.x2-o.x1,dy=o.y2-o.y1,len=Math.hypot(dx,dy)||1,bend=Number(o.bend)||0;return {x:(o.x1+o.x2)/2-dy/len*bend,y:(o.y1+o.y2)/2+dx/len*bend};}
 function curveAt(o,t){const c=curveControl(o),q=1-t;return {x:q*q*o.x1+2*q*t*c.x+t*t*o.x2,y:q*q*o.y1+2*q*t*c.y+t*t*o.y2};}
+function selectedPaths(){return (boardState?.selected||[]).map(i=>boardState.state.objects[i]).filter(isPath);}
 window.setSelectedCurveBend=value=>{
  if(!boardState)return;
- const bend=Math.max(-220,Math.min(220,Number(value)||0));
- for(const i of boardState.selected||[]){const o=boardState.state.objects[i];if(isCurve(o))o.bend=bend;}
+ const bend=Math.max(-300,Math.min(300,Number(value)||0));
+ for(const o of selectedPaths())o.bend=bend;
+ renderBoard();
+};
+window.setSelectedPathShape=value=>{
+ if(!['arrow','line','dashedArrow'].includes(value))return;
+ for(const o of selectedPaths())o.type=value;
+ renderBoard();
+};
+window.setSelectedPathLength=value=>{
+ if(!boardState)return;
+ const length=Math.max(20,Math.min(1000,Number(value)||150));
+ for(const o of selectedPaths()){
+  const dx=o.x2-o.x1,dy=o.y2-o.y1,len=Math.hypot(dx,dy)||1;
+  o.x2=o.x1+length*dx/len;o.y2=o.y1+length*dy/len;
+ }
  renderBoard();
 };
 function updateCurveBendControls(){
  const slider=$('curveBendSlider'),label=$('curveBendValue'),reset=$('curveBendReset');
- if(!slider||!label||!reset||!boardState)return;
- const selected=(boardState.selected||[]).map(i=>boardState.state.objects[i]).filter(isCurve);
- const enabled=selected.length>0;slider.disabled=!enabled;reset.disabled=!enabled;
- if(!enabled){slider.value=65;label.textContent='Bogen auswählen';return;}
- slider.value=Number(selected[selected.length-1].bend)||0;
- label.textContent=selected.length>1?selected.length+' Bögen · '+slider.value:'Krümmung: '+slider.value;
+ const lenSlider=$('pathLengthSlider'),lenLabel=$('pathLengthValue'),shape=$('pathShapeSelect');
+ if(!slider||!label||!reset||!lenSlider||!lenLabel||!shape||!boardState)return;
+ const selected=selectedPaths(),enabled=selected.length>0;
+ slider.disabled=!enabled;reset.disabled=!enabled;lenSlider.disabled=!enabled;shape.disabled=!enabled;
+ if(!enabled){slider.value=0;label.textContent='Pfeil oder Linie auswählen';lenLabel.textContent='Pfeil oder Linie auswählen';return;}
+ const o=selected[selected.length-1];
+ slider.value=Math.max(-300,Math.min(300,Number(o.bend)||0));
+ label.textContent=(selected.length>1?selected.length+' Elemente · ':'')+'Radius: '+slider.value;
+ lenSlider.value=Math.max(20,Math.min(1000,Math.round(pathLength(o)/5)*5));
+ lenLabel.textContent='Länge: '+Math.round(pathLength(o))+' (Spielfeld-Einheiten)';
+ shape.value=pathForm(o);
 }
+function pathHandlePositions(o){return [{key:'start',x:o.x1,y:o.y1},{key:'end',x:o.x2,y:o.y2},{key:'bend',...curveAt(o,.5)}];}
+function bendFromPoint(o,p){const dx=o.x2-o.x1,dy=o.y2-o.y1,len=Math.hypot(dx,dy)||1;
+ const mx=(o.x1+o.x2)/2,my=(o.y1+o.y2)/2;
+ return Math.max(-300,Math.min(300,2*((p.x-mx)*(-dy/len)+(p.y-my)*(dx/len))));}
 window.boardUndo=()=>{boardState.state.objects.pop(); clearSelection(); renderBoard();};
 window.boardClear=()=>{if(confirm('Taktikboard wirklich leeren?')){boardState.state.objects=[]; clearSelection(); renderBoard();}};
 window.removeSelectedObject=()=>{if(!hasSelection()){alert('Zuerst ein oder mehrere Elemente mit „Auswahl“ markieren.');return;} boardState.state.objects=boardState.state.objects.filter((_,idx)=>!selectionIncludes(idx)); clearSelection(); renderBoard();};
@@ -535,7 +563,7 @@ function objectCenter(o){
   if(o.type==='item') return {x:o.x,y:o.y};
   if(o.type==='text') return {x:o.x,y:o.y};
   if(o.type==='circle') return {x:o.x1,y:o.y1};
-  if(o.type==='arrow' || o.type==='dashedArrow' || o.type==='line' || isCurve(o)) return {x:(o.x1+o.x2)/2,y:(o.y1+o.y2)/2};
+  if(isPath(o)) return {x:(o.x1+o.x2)/2,y:(o.y1+o.y2)/2};
   if(o.type==='stroke' && o.points?.length) return o.points[Math.floor(o.points.length/2)];
   return {x:0,y:0};
 }
@@ -544,7 +572,7 @@ function hitObject(o,p){
   if(o.type==='token'){ const rr=(o.r||18)+6; const dx=p.x-o.x, dy=p.y-o.y; return dx*dx+dy*dy<=rr*rr; }
   if(o.type==='item'){ const scale=o.scale||1; return Math.abs(p.x-o.x)<=Math.max(8,(o.w||50)*scale/2) && Math.abs(p.y-o.y)<=Math.max(8,(o.h||50)*scale/2); }
   if(o.type==='text'){ const w=(o.text?.length||4)*8; return p.x>=o.x && p.x<=o.x+w && p.y<=o.y && p.y>=o.y-24; }
-  if(isCurve(o)){for(let i=0;i<=32;i++){const q=curveAt(o,i/32);if(Math.hypot(p.x-q.x,p.y-q.y)<=Math.max(22,(o.size||3)*3))return true;}return false;}
+  if(isPath(o)&&(isCurve(o)||Math.abs(Number(o.bend)||0)>0)){for(let i=0;i<=32;i++){const q=curveAt(o,i/32);if(Math.hypot(p.x-q.x,p.y-q.y)<=Math.max(22,(o.size||3)*3))return true;}return false;}
   if(['line','arrow','dashedArrow'].includes(o.type)){const dx=o.x2-o.x1,dy=o.y2-o.y1,len2=dx*dx+dy*dy||1,t=Math.max(0,Math.min(1,((p.x-o.x1)*dx+(p.y-o.y1)*dy)/len2));return Math.hypot(p.x-(o.x1+t*dx),p.y-(o.y1+t*dy))<=Math.max(22,(o.size||3)*3);}
   if(o.type==='circle'){const dist=Math.hypot(p.x-o.x1,p.y-o.y1),radius=Math.hypot(o.x2-o.x1,o.y2-o.y1);return dist<=radius+Math.max(18,(o.size||3)*3);}
   if(o.type==='stroke'){return (o.points||[]).some(pt=>Math.hypot(p.x-pt.x,p.y-pt.y)<14);}
@@ -559,6 +587,13 @@ function bindBoardCanvas(){
     canvas.setPointerCapture?.(e.pointerId);
     const p=pt(e), s=boardState.state, multi=e.shiftKey||e.ctrlKey||e.metaKey;
     if(s.tool==='select'){
+      if(boardState.selected.length===1 && !multi){
+        const idx=boardState.selected[0],obj=s.objects[idx];
+        if(isPath(obj)){
+          const handle=pathHandlePositions(obj).find(h=>Math.hypot(h.x-p.x,h.y-p.y)<19);
+          if(handle){boardState.editHandle={idx,key:handle.key};boardState.dragging=false;renderBoard();return;}
+        }
+      }
       const idx=findObj(p);
       if(idx>=0){
         if(multi){ toggleSelection(idx); renderBoard(); return; }
@@ -575,8 +610,18 @@ function bindBoardCanvas(){
     if(['arrow','dashedArrow','circle','line',...CURVE_TYPES].includes(s.tool)){ boardState.temp={type:s.tool,color:s.color,size:s.size,x1:p.x,y1:p.y,x2:p.x,y2:p.y,...(CURVE_TYPES.includes(s.tool)?{bend:65}:{})}; return; }
   };
   canvas.onpointermove=e=>{
-    if(!boardState.dragging && !boardState.temp && !boardState.marquee)return;
+    if(!boardState.dragging && !boardState.temp && !boardState.marquee && !boardState.editHandle)return;
     const p=pt(e), s=boardState.state;
+    if(boardState.editHandle){
+      const {idx,key}=boardState.editHandle,o=s.objects[idx];
+      if(o&&isPath(o)){
+        if(key==='start'){o.x1=p.x;o.y1=p.y;}
+        else if(key==='end'){o.x2=p.x;o.y2=p.y;}
+        else if(key==='bend')o.bend=bendFromPoint(o,p);
+        renderBoard();
+      }
+      return;
+    }
     if(boardState.marquee){ boardState.marquee.x2=p.x; boardState.marquee.y2=p.y; renderBoard(); return; }
     if(boardState.dragging && hasSelection()){
       const dx=p.x-boardState.dragStart.x, dy=p.y-boardState.dragStart.y;
@@ -592,6 +637,7 @@ function bindBoardCanvas(){
     if(boardState.temp && ['arrow','dashedArrow','circle','line',...CURVE_TYPES].includes(boardState.temp.type)){ boardState.temp.x2=p.x; boardState.temp.y2=p.y; renderBoard(); return; }
   };
   const finish=()=>{
+    if(boardState.editHandle){boardState.editHandle=null;renderBoard();return;}
     if(boardState.marquee){
       const m=boardState.marquee; const x1=Math.min(m.x1,m.x2), x2=Math.max(m.x1,m.x2), y1=Math.min(m.y1,m.y2), y2=Math.max(m.y1,m.y2);
       boardState.selected=[];
@@ -599,7 +645,12 @@ function bindBoardCanvas(){
       boardState.marquee=null; renderBoard(); return;
     }
     if(boardState.dragging){boardState.dragging=false; boardState.dragStart=null; boardState.dragBase=null; return;}
-    if(boardState.temp){ boardState.state.objects.push(boardState.temp); boardState.temp=null; renderBoard(); }
+    if(boardState.temp){
+      const obj=boardState.temp;
+      boardState.state.objects.push(obj);boardState.temp=null;
+      if(isPath(obj)){boardState.state.tool='select';setSingleSelection(boardState.state.objects.length-1);drawBoardModal();}
+      else renderBoard();
+    }
   };
   canvas.onpointerup=finish; canvas.onpointercancel=finish;
 }
@@ -610,11 +661,23 @@ function renderBoard(){
   for(const o of boardState.state.objects) drawObject(ctx,o);
   if(boardState.temp) drawObject(ctx,boardState.temp);
   for(const idx of (boardState.selected||[])){ const o=boardState.state.objects[idx]; if(o){ const c=objectCenter(o); ctx.save(); ctx.strokeStyle='#ff4a55'; ctx.lineWidth=3; ctx.setLineDash([8,6]); if(o.type==='item'){const scale=o.scale||1;ctx.strokeRect(c.x-(o.w||54)*scale/2-4,c.y-(o.h||54)*scale/2-4,(o.w||54)*scale+8,(o.h||54)*scale+8);}else{ctx.beginPath(); ctx.arc(c.x,c.y,28,0,Math.PI*2); ctx.stroke();}ctx.restore(); }}
+  if(boardState.state.tool==='select' && boardState.selected.length===1){
+    const o=boardState.state.objects[boardState.selected[0]];
+    if(isPath(o)){
+      ctx.save();ctx.lineWidth=2;ctx.font='bold 12px Arial';
+      for(const h of pathHandlePositions(o)){
+        ctx.beginPath();ctx.arc(h.x,h.y,10,0,Math.PI*2);
+        ctx.fillStyle=h.key==='bend'?'#fbbf24':'#ffffff';ctx.fill();
+        ctx.strokeStyle=h.key==='bend'?'#92400e':'#e30613';ctx.stroke();
+      }
+      ctx.restore();
+    }
+  }
   if(boardState.marquee){ const m=boardState.marquee; ctx.save(); ctx.setLineDash([8,6]); ctx.strokeStyle='#ff4a55'; ctx.lineWidth=2; ctx.strokeRect(Math.min(m.x1,m.x2),Math.min(m.y1,m.y2),Math.abs(m.x2-m.x1),Math.abs(m.y2-m.y1)); ctx.restore(); }  updateEquipmentSizeControls();updateCurveBendControls();
 }
 function drawObject(ctx,o){
   if(o.type==='stroke'){ ctx.save(); ctx.strokeStyle=o.color; ctx.lineWidth=o.size; ctx.lineCap='round'; ctx.lineJoin='round'; ctx.beginPath(); o.points.forEach((p,i)=>i?ctx.lineTo(p.x,p.y):ctx.moveTo(p.x,p.y)); ctx.stroke(); ctx.restore(); return; }
-  if(isCurve(o)){drawCurvedPath(ctx,o);return;}
+  if(isPath(o) && (isCurve(o)||Math.abs(Number(o.bend)||0)>.01)){drawCurvedPath(ctx,o);return;}
   if(o.type==='line'){ctx.save();ctx.strokeStyle=o.color;ctx.lineWidth=o.size;ctx.beginPath();ctx.moveTo(o.x1,o.y1);ctx.lineTo(o.x2,o.y2);ctx.stroke();ctx.restore();return;}
   if(o.type==='arrow'){ drawArrow(ctx,o.x1,o.y1,o.x2,o.y2,o.color,o.size,false); return; }
   if(o.type==='dashedArrow'){ drawArrow(ctx,o.x1,o.y1,o.x2,o.y2,o.color,o.size,true); return; }
@@ -624,7 +687,7 @@ function drawObject(ctx,o){
   if(o.type==='text'){ ctx.save(); ctx.fillStyle=o.color||'#111'; ctx.font=`bold ${16+(o.size||3)*2}px Arial`; ctx.textAlign='left'; ctx.textBaseline='alphabetic'; ctx.fillText(o.text,o.x,o.y); ctx.restore(); return; }
 }
 function drawCurvedPath(ctx,o){
- const c=curveControl(o),dashed=o.type==='curveDashedArrow',arrow=o.type!=='curveLine';
+ const c=curveControl(o),dashed=pathForm(o)==='dashedArrow',arrow=pathForm(o)!=='line';
  ctx.save();ctx.strokeStyle=o.color;ctx.fillStyle=o.color;ctx.lineWidth=o.size;ctx.lineCap='round';
  ctx.setLineDash(dashed?[12,10]:[]);ctx.beginPath();ctx.moveTo(o.x1,o.y1);ctx.quadraticCurveTo(c.x,c.y,o.x2,o.y2);ctx.stroke();ctx.setLineDash([]);
  if(arrow){const head=12+(o.size||3)*2,angle=Math.atan2(o.y2-c.y,o.x2-c.x);
